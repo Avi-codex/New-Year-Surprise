@@ -1,0 +1,635 @@
+
+/* ==============================
+   NEW YEAR SURPRISE WEBSITE
+   Theme: Cute + Cinematic + Party
+============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+    overflow: hidden;
+
+    background:
+        radial-gradient(circle at 20% 20%, #58266f 0%, transparent 35%),
+        radial-gradient(circle at 80% 80%, #8d286c 0%, transparent 35%),
+        linear-gradient(135deg, #100b2d, #241044, #080d28);
+}
+
+/* Common Screen Design */
+
+.screen {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    position: relative;
+    z-index: 2;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Welcome and Gift Cards */
+
+.welcome-card,
+.gift-card {
+    width: 100%;
+    max-width: 480px;
+    padding: 45px 30px;
+    text-align: center;
+
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+
+    border-radius: 30px;
+
+    backdrop-filter: blur(18px);
+
+    box-shadow:
+        0 0 30px rgba(255, 105, 180, 0.2),
+        0 0 70px rgba(155, 89, 255, 0.15);
+
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Headings */
+
+h1 {
+    font-size: clamp(32px, 7vw, 48px);
+    margin: 20px 0;
+    color: #ffb5e8;
+    text-shadow: 0 0 20px #ff4fbd;
+}
+
+h2 {
+    font-size: 55px;
+    color: #ffe66d;
+    text-shadow: 0 0 25px #ff8c00;
+}
+
+.small-text {
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: #d9c2ff;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.message,
+.gift-card p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #f5eaff;
+}
+
+.top-emoji {
+    font-size: 55px;
+    animation: bounce 2s infinite;
+}
+
+.bottom-text,
+.signature {
+    margin-top: 25px;
+    color: #e9c9ff;
+    font-size: 13px;
+}
+
+/* Buttons */
+
+button {
+    margin-top: 30px;
+    padding: 16px 28px;
+
+    border: none;
+    border-radius: 40px;
+
+    background: linear-gradient(
+        45deg,
+        #ff4fa3,
+        #b46bff,
+        #ff8cba
+    );
+
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow: 0 0 25px rgba(255, 79, 163, 0.5);
+
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 40px #ff4fa3;
+}
+
+/* Floating Hearts and Stars */
+
+.floating-hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.floating-hearts span {
+    position: absolute;
+    bottom: -60px;
+    font-size: 25px;
+    animation: floatUp 12s linear infinite;
+    opacity: 0.8;
+}
+
+.floating-hearts span:nth-child(1) {
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.floating-hearts span:nth-child(2) {
+    left: 30%;
+    animation-delay: 2s;
+}
+
+.floating-hearts span:nth-child(3) {
+    left: 50%;
+    animation-delay: 4s;
+}
+
+.floating-hearts span:nth-child(4) {
+    left: 70%;
+    animation-delay: 1s;
+}
+
+.floating-hearts span:nth-child(5) {
+    left: 85%;
+    animation-delay: 3s;
+}
+
+.floating-hearts span:nth-child(6) {
+    left: 95%;
+    animation-delay: 5s;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Gift Box */
+
+.gift-box {
+    width: 150px;
+    height: 130px;
+    position: relative;
+    margin: 60px auto 35px;
+    animation: giftBounce 2s infinite ease-in-out;
+}
+
+.gift-body {
+    position: absolute;
+    bottom: 0;
+    width: 150px;
+    height: 100px;
+    background: linear-gradient(135deg, #ff4fa3, #a74aff);
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(255, 79, 163, 0.4);
+}
+
+.gift-lid {
+    position: absolute;
+    top: 20px;
+    left: -10px;
+    width: 170px;
+    height: 30px;
+    background: #ff9aca;
+    border-radius: 8px;
+    z-index: 2;
+}
+
+.gift-ribbon {
+    position: absolute;
+    width: 25px;
+    height: 100%;
+    background: #ffe66d;
+    left: 62px;
+}
+
+.gift-bow {
+    position: absolute;
+    top: -25px;
+    left: 50px;
+    font-size: 40px;
+    z-index: 3;
+}
+
+@keyframes giftBounce {
+    0%, 100% {
+        transform: translateY(0) rotate(0);
+    }
+
+    50% {
+        transform: translateY(-15px) rotate(3deg);
+    }
+}
+
+/* Celebration Screen */
+
+#celebrationScreen {
+    background:
+        radial-gradient(circle at center, #35104e, #100825 75%);
+    text-align: center;
+    overflow: hidden;
+}
+
+#fireworksCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.celebration-content {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+    padding: 20px;
+    animation: appear 1.5s ease;
+}
+
+.celebration-content h1 {
+    font-size: clamp(35px, 8vw, 65px);
+    color: #ffb5e8;
+    text-shadow:
+        0 0 10px #ff4fa3,
+        0 0 30px #ff4fa3;
+}
+
+.celebration-emoji {
+    font-size: 55px;
+    margin: 20px;
+    animation: bounce 1.5s infinite;
+}
+
+.final-message {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #f5eaff;
+    margin: 25px auto;
+}
+
+.celebration-content h3 {
+    color: #ffe66d;
+    margin-top: 20px;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+/* Mobile Responsive Design */
+
+@media (max-width: 480px) {
+
+    .welcome-card,
+    .gift-card {
+        padding: 35px 20px;
+    }
+
+    .final-message {
+        font-size: 15px;
+    }
+
+    h2 {
+        font-size: 42px;
+    }
+
+    button {
+        font-size: 14px;
+    }
+}
+
+/* Gift Opening Animation */
+
+.gift-opening {
+    animation: giftOpen 1.2s ease forwards;
+}
+
+@keyframes giftOpen {
+
+    0% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+
+    40% {
+        transform: scale(1.3) rotate(-10deg);
+    }
+
+    70% {
+        transform: scale(1.5) rotate(10deg);
+    }
+
+    100% {
+        transform: scale(0) rotate(360deg);
+        opacity: 0;
+    }
+
+}
+
+/* Countdown Animation */
+
+.countdown {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+
+    font-size: 100px;
+    font-weight: bold;
+    color: #ffe66d;
+
+    text-shadow:
+        0 0 20px #ff4fa3,
+        0 0 50px #b46bff;
+
+    animation: countdownPop 1s ease infinite;
+}
+
+@keyframes countdownPop {
+    0% {
+        transform: translate(-50%, -50%) scale(0.5);
+        opacity: 0;
+    }
+
+    50% {
+        transform: translate(-50%, -50%) scale(1.3);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0;
+    }
+}
+
+/* Party Poppers */
+
+.popper {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    font-size: 30px;
+    pointer-events: none;
+    z-index: 20;
+
+    animation: popperBurst 2s ease-out forwards;
+}
+
+@keyframes popperBurst {
+    0% {
+        transform: translate(0, 0) scale(0);
+        opacity: 1;
+    }
+
+    100% {
+        transform:
+            translate(var(--x), var(--y))
+            rotate(720deg)
+            scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* Hide celebration text initially */
+
+.celebration-content {
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+.celebration-content.show {
+    opacity: 1;
+}
+
+/* Initially hide celebration content */
+
+.celebration-content {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1s ease, visibility 1s ease;
+}
+
+.celebration-content.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Countdown */
+
+.countdown {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 100;
+
+    font-size: 110px;
+    font-weight: bold;
+    color: #ffe66d;
+
+    text-shadow: 0 0 30px #ff4fa3;
+
+    animation: countdownPop 0.9s ease;
+}
+
+@keyframes countdownPop {
+    0% {
+        transform: translate(-50%, -50%) scale(0.3);
+        opacity: 0;
+    }
+
+    50% {
+        transform: translate(-50%, -50%) scale(1.3);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+}
+#friendInput {
+    padding: 13px 18px;
+    border: 1px solid #ff9acb;
+    border-radius: 25px;
+    outline: none;
+    text-align: center;
+    font-size: 15px;
+    background: rgba(255,255,255,0.9);
+    color: #6b2450;
+    width: 80%;
+    max-width: 280px;
+    margin: 15px 0;
+}
+.letter {
+    margin: 25px auto;
+    padding: 20px;
+    max-width: 450px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 20px;
+    backdrop-filter: blur(12px);
+}
+
+.letter h3 {
+    color: #ffd1e8;
+    margin-bottom: 15px;
+}
+
+#letterText {
+    color: white;
+    line-height: 1.8;
+    font-size: 16px;
+    min-height: 80px;
+}
+#musicBtn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+    padding: 12px 20px;
+    border: 1px solid #ffb6d9;
+    border-radius: 30px;
+    background: rgba(255, 105, 180, 0.25);
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 15px rgba(255, 105, 180, 0.3);
+}
+@media (max-width: 600px) {
+
+    .welcome-card,
+    .gift-card {
+        width: 90%;
+        max-width: 100%;
+        padding: 25px 18px;
+    }
+
+    .celebration-content {
+        width: 92%;
+        padding: 15px;
+    }
+
+    .celebration-content h1 {
+        font-size: 32px;
+    }
+
+    .celebration-content h2 {
+        font-size: 45px;
+    }
+
+    .final-message {
+        font-size: 15px;
+    }
+
+    .letter {
+        width: 90%;
+        padding: 15px;
+    }
+
+    button {
+        font-size: 14px;
+        padding: 12px 20px;
+    }
+}
+@media (max-width: 600px) {
+
+    body {
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    #celebrationScreen {
+        min-height: 100vh;
+        height: auto;
+        padding: 40px 12px 90px;
+    }
+
+    .celebration-content {
+        width: 100%;
+        max-width: 100%;
+        padding: 15px 10px;
+        margin: auto;
+    }
+
+    .celebration-content h1 {
+        font-size: 32px;
+        line-height: 1.2;
+    }
+
+    .celebration-content h2 {
+        font-size: 42px;
+    }
+
+    .final-message {
+        font-size: 15px;
+    }
+
+    .letter {
+        width: 100%;
+        margin: 20px auto;
+    }
+
+    #musicBtn {
+        bottom: 10px;
+        right: 10px;
+        font-size: 12px;
+    }
+}
