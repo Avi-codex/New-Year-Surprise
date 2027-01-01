@@ -58,7 +58,6 @@ document.getElementById("personalMessage").innerText =
 
 // Countdown function
 
-f
 function startCountdown() {
 
     const countdown = document.getElementById("countdown");
@@ -298,10 +297,15 @@ function typeLetter(name) {
 const bgMusic = document.getElementById("bgMusic");
 const musicBtn = document.getElementById("musicBtn");
 
-musicBtn.addEventListener("click", function () {
+musicBtn.addEventListener("click", async function () {
     if (bgMusic.paused) {
-        bgMusic.play();
-        musicBtn.innerText = "🎶 Pause Music";
+        try {
+            await bgMusic.play();
+            musicBtn.innerText = "🎶 Pause Music";
+        } catch (error) {
+            console.error("Music error:", error);
+            alert("Music could not play. Please check your music.mp3 file.");
+        }
     } else {
         bgMusic.pause();
         musicBtn.innerText = "🎵 Play Music";
